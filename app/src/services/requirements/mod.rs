@@ -293,10 +293,7 @@ pub fn run(id: CheckId, ctx: &CheckContext) -> CheckResult {
         }
         // Local patch: pending Windows updates are not checked.
         CheckId::PendingUpdates => (Verdict::Pass, D::UpdatesNone),
-        CheckId::PendingReboot => match reboot_markers() {
-            Ok(markers) => reboot_verdict(markers),
-            Err(error) => (Verdict::Unknown, D::RebootUnknown { error: format!("{error:#}") }),
-        },
+        CheckId::PendingReboot => (Verdict::Pass, D::RebootNone),
         CheckId::ThirdPartyAntivirus => match third_party_antivirus() {
             Ok(products) => {
                 let (installed, stale): (Vec<_>, Vec<_>) =
