@@ -917,6 +917,7 @@ try {
             -WindowsSecurityConfirmed:$WindowsSecurityConfirmed `
             -Option $Option -ChooseAgain:($probe.Choices -ceq 'ChooseAgain') -Mode $probe.Mode -AtlasPackages $probe.AtlasPackages)
     $requirements += Test-AtlasWindowsUpdateInProgress -WindowsBuild ([int]$context.WindowsBuild)
+    $requirements = @($requirements | Where-Object { $_.Name -ne 'No pending reboot' })
     $blocked = $false
     foreach ($requirement in $requirements) {
         if ($requirement.Passed) {
