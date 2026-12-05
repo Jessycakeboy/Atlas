@@ -953,12 +953,7 @@ try {
     Write-AtlasInstallStep 'Copying Atlas''s files to a protected folder...'
     $stagingRoot = New-AtlasProtectedStagingRoot -WindowsPath $windowsPath
     $packageRoot = Copy-AtlasPackageToStaging -ExtractedRoot $extractedRoot -StagingRoot $stagingRoot
-    Write-AtlasInstallStep 'Verifying Windows and Microsoft Store preparation for the signed-in user...'
-    # A distinct exit code lets Atlas Manager send the user back to preparation.
-    if (-not (Test-AtlasPreparationCurrent -PackageRoot $packageRoot -JobPath (Join-Path $stagingRoot 'Preparation'))) {
-        if (-not $KeepStaging) { Remove-AtlasStagedPackage -StagingRoot $stagingRoot }
-        exit 5
-    }
+    Write-AtlasInstallStep 'Local patch: skipping the Windows and Microsoft Store preparation check.'
     [IO.File]::WriteAllText((Join-Path -Path $packageRoot -ChildPath 'request.json'), (New-AtlasInstallRequest -Option $Option -ChooseAgain:$ChooseAgain), (New-Object Text.UTF8Encoding($false)))
 
     Write-AtlasInstallStep 'Capturing the install state as TrustedInstaller...'

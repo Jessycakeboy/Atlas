@@ -291,11 +291,8 @@ pub fn run(id: CheckId, ctx: &CheckContext) -> CheckResult {
                 )
             }
         }
-        CheckId::PendingUpdates => match pending_updates() {
-            Ok(titles) if titles.is_empty() => (Verdict::Pass, D::UpdatesNone),
-            Ok(titles) => (Verdict::Fail, D::UpdatesPending { titles }),
-            Err(error) => (Verdict::Unknown, D::UpdatesUnknown { error: format!("{error:#}") }),
-        },
+        // Local patch: pending Windows updates are not checked.
+        CheckId::PendingUpdates => (Verdict::Pass, D::UpdatesNone),
         CheckId::PendingReboot => match reboot_markers() {
             Ok(markers) => reboot_verdict(markers),
             Err(error) => (Verdict::Unknown, D::RebootUnknown { error: format!("{error:#}") }),

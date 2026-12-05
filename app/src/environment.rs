@@ -92,6 +92,10 @@ impl Adapters {
             read_driver_default: Arc::new(preparation::existing_driver_policy),
             read_system: Arc::new(SystemInfo::read),
             run_preparation: Arc::new(|job, request, cancel, report| {
+                // Local patch: skip Windows and Store updating, except for a Windows version move.
+                if request.transition.is_none() {
+                    return Ok(preparation::State::Ready);
+                }
                 preparation::run(job, request, cancel, report)
             }),
             read_update_access: Arc::new(update_access::read),

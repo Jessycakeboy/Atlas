@@ -1,0 +1,28 @@
+name: Patched build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: 1.100.0
+          components: rustfmt, clippy
+      - name: Build the package
+        run: ./tools/build/Build-Package.ps1 -FileName "Atlas Patched" -NoExplorer
+      - name: Build Atlas Manager
+        run: ./app/tools/Build-Release.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-patched
+          path: |
+            app/target/x86_64-pc-windows-msvc/release/AtlasManager.exe
+            package/Atlas Patched.atlaspkg
